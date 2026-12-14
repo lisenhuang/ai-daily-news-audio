@@ -101,6 +101,16 @@ def page(title, description, path, content):
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
   <meta name="theme-color" content="#0c0d12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AI Daily News">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="canonical" href="{ORIGIN}{path}">
   <link rel="alternate" type="application/rss+xml" title="{SITE}" href="/feed.xml">
   <link rel="stylesheet" href="/style.css">
@@ -304,7 +314,11 @@ def build():
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
     PUBLIC.mkdir()
-    for name in ("style.css", "player.js"):
+    for name in (
+        "style.css", "player.js", "site.webmanifest",
+        "favicon.ico", "favicon.svg", "favicon-32x32.png", "favicon-16x16.png",
+        "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+    ):
         shutil.copyfile(ROOT / name, PUBLIC / name)
     (PUBLIC / "sunrise.svg").write_text(sunrise(), encoding="utf-8")
     (PUBLIC / "wave.svg").write_text(waveform(), encoding="utf-8")
