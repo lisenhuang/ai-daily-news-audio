@@ -38,7 +38,7 @@ Pinning the narration model keeps the briefing consistent even when Muse’s con
 
 Open [news.9l.nz](https://news.9l.nz) and choose **Add to Home Screen** from the iOS share sheet or Android browser menu.
 
-To refresh the favicon and home-screen icons, run `python3 make_icons.py` with Pillow installed, then rebuild. The regular build copies the icons and `site.webmanifest` without needing Pillow.
+If any PNG or ICO icon is missing, the build runs `make_icons.py` to regenerate all icons (requires Pillow).
 
 ## 🛠️ Build and preview
 

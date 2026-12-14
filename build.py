@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the static site using only the Python standard library."""
+"""Generate the static site, using Pillow only when binary icons are missing."""
 import json
 import math
 import os
@@ -18,6 +18,10 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "public"
+BINARY_ICONS = (
+    "favicon.ico", "favicon-16x16.png", "favicon-32x32.png",
+    "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+)
 SITE = "AI Daily News Audio"
 ORIGIN = "https://news.9l.nz"
 NZ = ZoneInfo("Pacific/Auckland")
@@ -311,14 +315,22 @@ def feed(episodes):
 def build():
     if PUBLIC.is_symlink():
         raise RuntimeError("Refusing to rebuild through a public/ symlink")
+    if any(not (ROOT / name).is_file() for name in BINARY_ICONS):
+        try:
+            import make_icons
+        except ModuleNotFoundError as exc:
+            if exc.name != "PIL":
+                raise
+            raise RuntimeError(
+                "Generating missing icons requires Pillow. Install it with 'pip install Pillow' "
+                "or run 'python3 make_icons.py' in an environment with Pillow installed."
+            ) from exc
+        make_icons.main()
+
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
     PUBLIC.mkdir()
-    for name in (
-        "style.css", "player.js", "site.webmanifest",
-        "favicon.ico", "favicon.svg", "favicon-32x32.png", "favicon-16x16.png",
-        "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-    ):
+    for name in ("style.css", "player.js", "site.webmanifest", "favicon.svg", *BINARY_ICONS):
         shutil.copyfile(ROOT / name, PUBLIC / name)
     (PUBLIC / "sunrise.svg").write_text(sunrise(), encoding="utf-8")
     (PUBLIC / "wave.svg").write_text(waveform(), encoding="utf-8")
