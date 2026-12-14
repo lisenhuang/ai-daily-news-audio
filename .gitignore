@@ -1,0 +1,5 @@
+public/
+episodes/*/audio.mp3
+CODEX-PROMPT.md
+__pycache__/
+*.pyc
