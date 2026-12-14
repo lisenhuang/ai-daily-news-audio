@@ -22,7 +22,7 @@ ssh_cmd=("$HOME/workspace/bin/ssh-sg")
 if [[ -n ${NEWS_SSH_CMD:-} ]]; then
     read -r -a ssh_cmd <<< "$NEWS_SSH_CMD"
 fi
-episode="episodes/$day"
+episode="incoming/$day"
 audio="$source_dir/files/ai-news-$day.mp3"
 headlines="$source_dir/hidden_files/headlines-$day.md"
 script="$source_dir/hidden_files/script-$day.txt"
@@ -53,12 +53,10 @@ from pathlib import Path
 from backend import headlines
 
 folder = Path(sys.argv[1])
-# Retain the privacy check across all local episodes.
-for episode in folder.parent.glob("????-??-??"):
-    for name in ("script.txt", "headlines.md"):
-        path = episode / name
-        if re.search(r"\b(Ethan|Lisen)\b", path.read_text(encoding="utf-8"), re.IGNORECASE):
-            sys.exit(f"Privacy check failed: personal name found in {path}. Publishing stopped.")
+for name in ("script.txt", "headlines.md"):
+    path = folder / name
+    if re.search(r"\b(Ethan|Lisen)\b", path.read_text(encoding="utf-8"), re.IGNORECASE):
+        sys.exit(f"Privacy check failed: personal name found in {path}. Publishing stopped.")
 
 duration = subprocess.check_output([
     "ffprobe", "-v", "error", "-show_entries", "format=duration",

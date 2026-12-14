@@ -35,10 +35,12 @@ Publisher -- SSH + tar --> /incoming/YYYY-MM-DD/ (read-only mount)
 
 ## 🛠️ Local development
 
-Use Python 3.9+ with system time zone data. The backend uses the standard library. Put `meta.json`, `headlines.md`, `script.txt` and `audio.mp3` in `episodes/YYYY-MM-DD/`. Git excludes audio. Write each headline as `- Text — https://example.org/story ; https://example.com/news`. Optional `timings.json` enables word highlighting, tap-to-seek and auto-scroll.
+Use Python 3.9+ with system time zone data. The backend uses the standard library. Episodes live outside version control, with text and metadata in SQLite and MP3s in `data/audio/`.
+
+Stage `meta.json`, `headlines.md`, `script.txt` and `audio.mp3` in `incoming/YYYY-MM-DD/`. Write each headline as `- Text — https://example.org/story ; https://example.com/news`. Optional `timings.json` enables word highlighting, tap-to-seek and auto-scroll.
 
 ```sh
-python3 backend.py import-episode episodes/2026-12-14
+python3 backend.py import-episode incoming/2026-12-14
 python3 backend.py list
 python3 backend.py serve
 ```

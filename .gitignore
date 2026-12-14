@@ -2,7 +2,7 @@ data/
 incoming/
 .env
 public/
-episodes/*/audio.mp3
+episodes/
 CODEX-PROMPT.md
 __pycache__/
 *.pyc
