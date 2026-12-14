@@ -1,3 +1,6 @@
+data/
+incoming/
+.env
 public/
 episodes/*/audio.mp3
 CODEX-PROMPT.md

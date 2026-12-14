@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Daily News Audio</title>
+  <meta name="description" content="A daily audio briefing on AI news, with sources and full transcripts.">
+  <meta name="theme-color" content="#0c0d12">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AI Daily News">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="canonical" href="https://news.9l.nz/">
+  <link rel="alternate" type="application/rss+xml" title="AI Daily News Audio" href="/feed.xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap mast">
+  <a class="brand" href="/"><svg class="icon icon-logo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="3" d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>AI Daily News Audio</a>
+  <nav aria-label="Main">
+    <a href="/">Latest</a>
+    <a href="/#archive">Archive</a>
+    <a class="rss" href="/feed.xml"><svg class="icon icon-rss" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS<span> feed</span></a>
+  </nav>
+</div></header>
+<main class="wrap" id="main">
+  <p role="status">Loading episodes…</p>
+  <noscript>Enable JavaScript to browse episodes, or open the <a href="/feed.xml">RSS feed</a>.</noscript>
+</main>
+
+<template id="briefing">
+  <article class="hero" id="latest">
+    <div class="cover">
+      <div class="info">
+        <span class="eyebrow"></span>
+        <span class="length"><svg class="icon icon-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></span>
+      </div>
+      <h1></h1>
+      <time></time>
+      <p></p>
+      <div class="details"><a href="#headlines">Headlines</a><a href="#transcript">Transcript</a></div>
+    </div>
+    <div class="player">
+      <audio controls preload="metadata">
+        <a>Download the MP3</a>
+      </audio>
+      <div class="controls" hidden>
+        <button class="toggle" aria-label="Play"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></svg><svg class="icon icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="5" stroke-linecap="butt" d="M8 4v16M16 4v16"/></svg></button>
+        <button class="jump back" aria-label="Back 15 seconds"><svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1l3 3-3 3M15 4h-3a9 9 0 1 0 8.1 5"/></svg><span>15</span></button>
+        <button class="jump" aria-label="Forward 15 seconds"><svg class="icon icon-forward" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1l3 3-3 3M15 4h-3a9 9 0 1 0 8.1 5"/></svg><span>15</span></button>
+        <div class="timeline">
+          <span class="elapsed">0:00</span>
+          <div class="wave">
+            <input type="range" aria-label="Seek" min="0" max="1" value="0" step="0.1">
+          </div>
+          <span class="duration">0:00</span>
+        </div>
+        <button class="speed" aria-label="Playback speed, 1x">1x</button>
+        <button class="sound" aria-label="Mute"><svg class="icon icon-volume" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></svg><svg class="icon icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></svg></button>
+        <a class="download" aria-label="Download MP3" title="Download MP3"><svg class="icon icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <div class="reading">
+    <section id="headlines"><h2>Headlines</h2><ol></ol></section>
+    <section id="transcript">
+      <h2>Full transcript</h2>
+      <div class="follow" hidden>
+        <span>Select a word to seek</span>
+        <button aria-pressed="true">Auto-scroll</button>
+      </div>
+    </section>
+    <nav class="neighbours" aria-label="Episodes">
+      <a rel="prev"><svg class="icon icon-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg> Previous episode</a>
+      <a rel="next">Next episode <svg class="icon icon-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+</template>
+
+<template id="source">
+  <a><span></span> <svg class="icon icon-external" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+
+<template id="archive-section">
+  <section id="archive">
+    <div class="archive-heading">
+      <h2>Episode archive</h2>
+      <label class="search"><svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search episodes" placeholder="Search episodes">
+      </label>
+    </div>
+    <ul></ul>
+    <p class="empty" role="status" hidden>No episodes found.</p>
+  </section>
+</template>
+
+<template id="archive-item">
+  <li><a class="episode">
+    <span class="thumbnail"><svg class="icon icon-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></svg></span>
+    <div><h3><time></time></h3><p></p></div>
+    <span class="length"><svg class="icon icon-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span></span></span><svg class="icon icon-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+  </a></li>
+</template>
+<footer><div class="wrap">
+  <span>New episode daily at 5am NZ time</span>
+  <a href="/feed.xml"><svg class="icon icon-rss" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="19" r="1.8" fill="currentColor" stroke="none"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg>RSS feed</a>
+</div></footer>
+</body>
+</html>

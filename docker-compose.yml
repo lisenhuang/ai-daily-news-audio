@@ -1,10 +1,12 @@
 services:
   ai-daily-news:
+    build: .
     container_name: ai-daily-news
-    image: nginx:1.28-alpine
     restart: unless-stopped
     ports:
-      - "127.0.0.1:18890:80"
+      - "127.0.0.1:18890:8080"
     volumes:
-      - ./public:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data:/data
+      - ./incoming:/incoming:ro
+    environment:
+      NEWS_ADMIN_TOKEN: "${NEWS_ADMIN_TOKEN:-}"

@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!backend.py
+!make_icons.py
+!favicon.svg
+!favicon.ico
+!favicon-*.png
+!apple-touch-icon.png
+!icon-*.png
+!site.webmanifest
+!web/
+!web/**

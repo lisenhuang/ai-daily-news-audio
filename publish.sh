@@ -50,10 +50,10 @@ import subprocess
 import sys
 from datetime import date
 from pathlib import Path
-from build import headlines
+from backend import headlines
 
 folder = Path(sys.argv[1])
-# The build also republishes older episodes, including any previously rejected copies.
+# Retain the privacy check across all local episodes.
 for episode in folder.parent.glob("????-??-??"):
     for name in ("script.txt", "headlines.md"):
         path = episode / name
@@ -69,7 +69,7 @@ if meta.exists():
     metadata = json.loads(meta.read_text(encoding="utf-8"))
 else:
     day = date.fromisoformat(folder.name)
-    first, _ = next(headlines((folder / "headlines.md").read_text(encoding="utf-8")))
+    first = headlines((folder / "headlines.md").read_text(encoding="utf-8"))[0]["text"]
     metadata = {
         "date": day.isoformat(),
         "title": f"AI Daily News — {day:%A} {day.day} {day:%B %Y}",
@@ -79,15 +79,33 @@ metadata["duration_seconds"] = round(float(duration))
 meta.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 PY
 
+files=(meta.json headlines.md script.txt audio.mp3)
 timings="$episode/timings.json"
 if [[ ! -s "$timings" || "$episode/audio.mp3" -nt "$timings" || "$episode/script.txt" -nt "$timings" ]]; then
     if ! "$HOME/workspace/whisper-venv/bin/python" align_timings.py "$episode"; then
         echo "Warning: alignment failed for $day. Publishing with a plain transcript." >&2
-        export OMIT_TIMINGS_FOR="$day"
+        timings=""
     fi
 fi
 
-python3 build.py
-tar -czf - -C public . | "${ssh_cmd[@]}" 'mkdir -p /opt/ai-daily-news/public && tar -xzf - -C /opt/ai-daily-news/public'
-curl -fsSI https://news.9l.nz/
+if [[ -s "$timings" ]]; then
+    files+=(timings.json)
+fi
+
+# Upload only this episode. Clear any stale alignment before a plain re-import.
+remote="/opt/ai-daily-news/incoming/$day"
+tar -czf - -C "$episode" "${files[@]}" | "${ssh_cmd[@]}" "
+    set -eu
+    mkdir -p '$remote'
+    rm -f '$remote/timings.json'
+    tar -xzf - -C '$remote'
+    docker exec ai-daily-news python3 backend.py import-episode '/incoming/$day'
+"
+
+curl -fsS "https://news.9l.nz/api/episodes/$day" | python3 -c '
+import json, sys
+if json.load(sys.stdin).get("date") != sys.argv[1]:
+    sys.exit("Published episode date mismatch")
+' "$day"
+curl -fsS -o /dev/null https://news.9l.nz/
 printf 'Published https://news.9l.nz/episodes/%s/\n' "$day"
