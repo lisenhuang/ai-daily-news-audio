@@ -1,6 +1,6 @@
 # 🎙️ AI Daily News Audio
 
-[Listen to the latest briefing](https://news.9l.nz/) · [Subscribe via RSS](https://news.9l.nz/feed.xml)
+[Listen to the latest briefing](https://news.9l.nz/) · [Subscribe via RSS](https://news.9l.nz/feed.xml) · [Listen on Spotify](https://open.spotify.com/show/73G5Qdi5TtlIVzpGBDATEK)
 
 Muse reads the news using a pinned New Zealand-accent voice model. The narration stays consistent when Muse’s conversational voice changes. The model is closed source and has no public API.
 
